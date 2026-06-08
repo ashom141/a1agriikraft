@@ -1,0 +1,19 @@
+.global-footer-container {
+  background: #020204;
+  padding: 40px 24px;
+  text-align: center;
+  color: #6a6970;
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.02);
+  margin-top: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.footer-gold-divider {
+  width: 60px;
+  height: 1px;
+  background: #dfb73c;
+  margin: 0 auto 20px auto;
+  opacity: 0.4;
+}

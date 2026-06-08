@@ -1,0 +1,44 @@
+/* theme.css - Design system variables and dark mode */
+
+:root {
+  /* Primary brand hue – using indigo */
+  --primary-hue: 260; /* range 0‑360 */
+  --primary-sat: 60%;
+  --primary-light: 50%;
+  --primary: hsl(var(--primary-hue), var(--primary-sat), var(--primary-light));
+  --primary-dark: hsl(var(--primary-hue), var(--primary-sat), 35%);
+  --primary-light: hsl(var(--primary-hue), var(--primary-sat), 70%);
+
+  --bg: #ffffff;
+  --bg-dark: #111111;
+  --text: #222222;
+  --text-dark: #eeeeee;
+  --border: rgba(0,0,0,0.1);
+  --glass-bg: rgba(255,255,255,0.15);
+  --glass-bg-dark: rgba(0,0,0,0.25);
+  --shadow: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-dark: 0 4px 12px rgba(0,0,0,0.6);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+/* dark mode overrides */
+[data-theme="dark"] {
+  --bg: var(--bg-dark);
+  --text: var(--text-dark);
+  --glass-bg: var(--glass-bg-dark);
+  --shadow: var(--shadow-dark);
+}
+
+/* Global resets and smooth transitions */
+* {
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+}

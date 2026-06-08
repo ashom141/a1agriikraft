@@ -1,0 +1,57 @@
+/* design.css – Global design system, transitions, and animations */
+@import "./theme.css";
+
+/* Global transition for color & background */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Pointer‑scale hover effect */
+.pointer-scale {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.pointer-scale:hover {
+  transform: scale(1.05);
+}
+
+/* Sparkle / glow animation */
+@keyframes sparkle {
+  0% { box-shadow: 0 0 5px rgba(255,255,255,0.2); }
+  50% { box-shadow: 0 0 12px rgba(255,255,255,0.6); }
+  100% { box-shadow: 0 0 5px rgba(255,255,255,0.2); }
+}
+.animate-sparkle {
+  animation: sparkle 1.5s infinite ease-in-out;
+}
+
+/* Fade‑in‑up for route transitions */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.fade-enter {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Glass‑morphic card base style (also used in GlassCard.css) */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  color: var(--text);
+}
+
+/* Dark mode overrides */
+[data-theme="dark"] .glass-card {
+  background: var(--glass-bg-dark);
+  box-shadow: var(--shadow-dark);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .glass-card { padding: 1rem; }
+}
